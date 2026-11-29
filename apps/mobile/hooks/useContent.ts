@@ -2,6 +2,7 @@ import { onlineManager } from "@tanstack/react-query";
 import type { ContentBundle, EventModule, PublicMedia } from "@tricult/shared";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useContentQuery } from "@/services/content";
+import { DEMO } from "@/services/demo";
 
 export function useContent() {
   const query = useContentQuery();
@@ -24,9 +25,9 @@ export function useContent() {
     /** The server answered that nothing is published. */
     unpublished: query.data ? query.data.bundle === null : false,
     checkedAt: query.data?.checkedAt ?? null,
-    loading: !query.data && !query.isError && online,
+    loading: !query.data && !query.isError && (online || DEMO),
     /** The latest attempt failed, so what is shown is the saved copy. */
-    stale: !online || query.isError,
+    stale: !DEMO && (!online || query.isError),
     error: query.error,
     refresh,
     refreshing,

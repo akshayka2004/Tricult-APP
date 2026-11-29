@@ -25,6 +25,7 @@ const TITLES: Record<string, string> = {
   faqs: "FAQs",
   settings: "Settings",
   feedback: "Feedback",
+  privacy: "Privacy",
 };
 
 /** Tab landing screens draw their own title band. */

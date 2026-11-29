@@ -54,6 +54,33 @@ From `apps/mobile`, with an Expo account (`npx eas-cli login`, then `npx eas-cli
 EAS manages signing credentials; never put keys in the repository. Keep the same signing account
 for every future release.
 
+## Test APK to share by hand
+
+A release-mode Android package with built-in demonstration content; no server or account needed.
+
+```powershell
+node scripts/make-demo-content.mjs
+```
+
+Then, from `apps/mobile`, in PowerShell (run each line on its own):
+
+```powershell
+$env:APP_VARIANT="preview"; $env:EXPO_PUBLIC_DEMO_CONTENT="true"; $env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"
+```
+
+```powershell
+npx expo prebuild --platform android --clean
+```
+
+```powershell
+cd android; ./gradlew app:assembleRelease "-PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64"
+```
+
+The file is `android/app/build/outputs/apk/release/app-release.apk`. It is signed with the
+public Android debug key: fine for testing among people you trust, never for a store or public
+download. Friends must allow installing from the app they open the file with. It installs beside
+a store version because its identifier ends in `.preview`.
+
 ## Before the event
 
 Load test the bundle endpoint, set up crash reporting (not yet included; choose a provider),

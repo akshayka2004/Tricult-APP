@@ -4,27 +4,39 @@ Last updated 2026-11-30. Machine: Windows 11, Node 22.16, PostgreSQL 17.
 
 ## Automated
 
-Run in CI on every push to `main`; last passed on commit `90e6665`.
-
 | Check                                         | Result    |
 | --------------------------------------------- | --------- |
 | Shared model unit tests                       | 12 passed |
-| API integration tests against a real database | 27 passed |
-| App logic tests                               | 8 passed  |
+| API integration tests against a real database | 28 passed |
+| App logic tests                               | 9 passed  |
 | Dashboard form tests                          | 4 passed  |
-| Typecheck, all four packages                  | Passed    |
-| Formatting                                    | Passed    |
-| Dashboard production build                    | Passed    |
-| App web bundle                                | Passed    |
+| Typecheck, formatting, dashboard build        | Passed    |
 
-Run by hand on this computer at commit `d5128ad`, before the Android fixes, and not repeated:
+Run on this computer on 2026-11-30 after the map was switched off. CI last passed on commit
+`ac3a7b9`, before these changes. `expo-doctor` and an iOS bundle export were last run at
+`d5128ad`.
 
-| Check                                              | Result   |
-| -------------------------------------------------- | -------- |
-| Android and iOS JavaScript bundles (`expo export`) | Passed   |
-| `expo-doctor`                                      | 20 of 20 |
+## Release test APK, 2026-11-30
 
-## By hand, in a browser
+`TRICULT-test-1.0.0.apk`: release mode, demonstration content, 80 MB.
+
+| Check                                                   | Result                                           |
+| ------------------------------------------------------- | ------------------------------------------------ |
+| Target / minimum Android                                | API 36 / API 24                                  |
+| 16 KB memory pages (zip alignment, 56 64-bit libraries) | Passed                                           |
+| Permissions                                             | Network, vibrate, notifications, boot, wake lock |
+| Location, storage, push, badge permissions              | None                                             |
+| Local passwords or secrets in the app code              | None found                                       |
+| Signature                                               | Public Android debug key (testing only)          |
+| Emulator in aeroplane mode: onboarding, Home, Discover  | Worked; four tabs, no map                        |
+| Facilities, a stall page, Privacy screen                | Worked; locations shown as text                  |
+| Saved stall after force stop                            | Kept                                             |
+| Old map link (`tricult://map`)                          | Opened Home                                      |
+| Crashes in the device log                               | None                                             |
+
+The sample event is dated 13 to 14 December 2026; after that the app shows it as ended.
+
+## By hand, in a browser (before the map was switched off)
 
 | Check                                                             | Result                                           |
 | ----------------------------------------------------------------- | ------------------------------------------------ |
@@ -38,7 +50,7 @@ Run by hand on this computer at commit `d5128ad`, before the Android fixes, and 
 | Dashboard at phone width                                          | No horizontal scroll on the editions page        |
 | App at tablet width                                               | Discover rendered correctly                      |
 
-## Android emulator
+## Android emulator, debug build (before the map was switched off)
 
 Pixel profile, Android 15 (API 35), x86_64, debug build, 2026-11-30.
 
@@ -58,8 +70,9 @@ Pixel profile, Android 15 (API 35), x86_64, debug build, 2026-11-30.
 ## Not run
 
 - Native builds in CI (the workflow checks code, tests and web bundles only)
-- Physical Android phone, release build, any iOS device or build
-- Reminder delivery with notifications allowed; location permission; pinch zoom
+- Physical Android phone, store-signed release build, release build against a real server,
+  any iOS device or build
+- Reminder delivery with notifications allowed
 - Dragging map markers with a pointer; image upload through the dashboard (covered by API tests)
 - Most dashboard forms and the users screen in a browser
 - Screen reader and large-text pass, performance on a mid-range phone, load test, security review

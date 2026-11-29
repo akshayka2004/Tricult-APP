@@ -5,6 +5,7 @@ import { Screen, TitleBand } from "@/components/Screen";
 import { openLink, Row, Section, type IconName } from "@/components/ui";
 import { colors, space } from "@/constants/theme";
 import { useBundle } from "@/hooks/useContent";
+import { DEMO } from "@/services/demo";
 
 export const INFO_ICONS: Record<InfoPageKind, IconName> = {
   ABOUT: "information-circle-outline",
@@ -77,16 +78,19 @@ export default function More() {
       </Section>
       <Section title="App">
         <View style={{ gap: space.sm }}>
+          <Row icon="settings-outline" title="Settings" onPress={() => router.push("/settings")} />
           <Row
-            icon="settings-outline"
-            title="Settings and privacy"
-            onPress={() => router.push("/settings")}
+            icon="shield-checkmark-outline"
+            title="Privacy"
+            onPress={() => router.push("/privacy")}
           />
-          <Row
-            icon="create-outline"
-            title="Send feedback"
-            onPress={() => router.push("/feedback")}
-          />
+          {!DEMO && (
+            <Row
+              icon="create-outline"
+              title="Send feedback"
+              onPress={() => router.push("/feedback")}
+            />
+          )}
           {event.supportEmail && (
             <Row
               icon="mail-outline"

@@ -264,7 +264,7 @@ export async function seed(db: PrismaClient, storage: Storage, startInDays = 14)
       "No. Everything in the app is open, and saved items stay on your phone.",
     ],
     ["Is the programme final?", `${DEMO} The organiser publishes confirmed times here.`],
-    ["Where do I get help at the venue?", `${DEMO} Visit the help desk marked on the map.`],
+    ["Where do I get help at the venue?", `${DEMO} Ask at the help desk at the venue.`],
   ] as const;
   for (const [sortOrder, [question, answer]] of faqs.entries()) {
     await db.faq.create({ data: { ...published, eventId, question, answer, sortOrder } });

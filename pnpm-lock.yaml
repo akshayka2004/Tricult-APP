@@ -226,6 +226,9 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@types/react@19.3.3)(immer@11.2.13)(react@19.3.0)(use-sync-external-store@1.7.0(react@19.3.0))
     devDependencies:
+      '@types/node':
+        specifier: ^22.15.0
+        version: 22.20.7
       '@types/react':
         specifier: ~19.3.0
         version: 19.3.3

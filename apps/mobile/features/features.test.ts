@@ -1,4 +1,6 @@
-import type { Activity } from "@tricult/shared";
+/// <reference types="node" />
+import { readFileSync } from "node:fs";
+import { type Activity, MAP_RELEASED } from "@tricult/shared";
 import { describe, expect, it } from "vitest";
 import { colors } from "../constants/theme";
 import { contrast, readableOn } from "../utils/color";
@@ -77,6 +79,15 @@ describe("reminders", () => {
     const off = { ...noon, activityStatus: "CANCELLED" as const };
     expect(reminderChanges(saved, [off], now)).toEqual([{ id: "noon", activity: null }]);
     expect(reminderChanges(saved, [], now)).toEqual([{ id: "noon", activity: null }]);
+  });
+});
+
+describe("release switches", () => {
+  it("keeps the native settings in step with the shared map switch", () => {
+    const read = (file: string) => readFileSync(new URL(file, import.meta.url), "utf8");
+    expect(read("../app.config.ts")).toContain(`MAP_RELEASED: boolean = ${MAP_RELEASED};`);
+    const excluded = JSON.parse(read("../package.json")).expo.autolinking.exclude;
+    expect(excluded.includes("expo-location")).toBe(!MAP_RELEASED);
   });
 });
 

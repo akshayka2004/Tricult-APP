@@ -93,7 +93,7 @@ export default function Preview() {
           }))}
         />
         <Block
-          title="Map locations"
+          title="Facilities and locations"
           items={b.mapPoints.map((p) => ({ id: p.id, name: p.name, detail: labelFor(p.category) }))}
         />
         <Block

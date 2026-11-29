@@ -22,6 +22,13 @@ Last updated: 2026-11-30
    experience distinctive and must not interfere with navigation.
 7. **Keep this file updated** with whatever has to be remembered.
 
+## Release decisions (2026-11-30)
+
+- **All map features stay dormant in this release** (organiser instruction relayed by the user).
+  Done: `MAP_RELEASED` switch; code kept. See `docs/ARCHITECTURE.md`.
+- Friends' test APK carries **bundled demonstration content** (user's choice), no server.
+- Usage counts changed to off by default for store compliance.
+
 ## Rules from the master prompt (received 2026-11-29)
 
 - Build, do not just plan: Expo mobile app, NestJS API, Next.js dashboard, Postgres (Supabase),
@@ -66,22 +73,21 @@ Noted from the website before rule 1 was given:
 
 ## Status (2026-11-30)
 
-- Shared model, API, database, dashboard and app built. Details and limits:
-  `docs/TEST_REPORT.md`.
-- 51 automated tests. CI passed on `90e6665` with no warnings.
-- Browser: dashboard publish appears in the open app; offline fallback; saves persist.
-- Android emulator (`trailmate_pixel`, API 35), debug build: core flows work. Fixed there:
-  Windows path length, wrong tab after onboarding, status bar icons.
-- Not verified: physical phone, release build, iOS, reminder delivery, Supabase.
-- Nothing deployed or submitted to a store. Not store-ready.
+- Map hidden, Privacy screen, privacy manifest, permission clean-up, release check script and
+  privacy policy draft added. 53 tests pass. **Not committed.**
+- Test APK: `dist/TRICULT-test-1.0.0.apk` (not committed). Verified offline on the emulator.
+  Debug-key signed: testing only.
+- Not store-ready: see `docs/STORE_SUBMISSION_CHECKLIST.md`.
+- Not verified: physical phone, iOS, reminder delivery, Supabase.
+- Disk clean-up group A done (user approved). Groups B to E in `.local/disk-audit.md` await a
+  decision.
 
 ## Next steps
 
-1. Physical Android phone; reminder delivery. (Ask before allowing the notification permission.)
-2. Release build through EAS (needs the owner's Expo account).
-3. Dashboard multi-factor enrolment screen; crash reporting; lint step.
-4. Click through the remaining dashboard forms; accessibility, performance and load passes.
-5. Owner inputs below, then store preparation.
+1. Commit and push when the user asks.
+2. Physical-phone feedback from friends; reminder delivery.
+3. Host API and database; EAS builds (owner accounts).
+4. Dashboard multi-factor enrolment; crash reporting; lint; accessibility and load passes.
 
 ## Waiting on the owner
 

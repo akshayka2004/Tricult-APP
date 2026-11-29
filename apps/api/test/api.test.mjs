@@ -108,12 +108,21 @@ describe("public content", () => {
     expect(data.event.isDemo).toBe(true);
     expect(data.cultures).toHaveLength(6);
     expect(data.activities.length).toBeGreaterThan(5);
-    expect(data.media[data.event.mapMediaId].url).toContain("/media/");
+    expect(data.media[data.event.heroMediaId].url).toContain("/media/");
     expect(data.event).not.toHaveProperty("status");
-    const file = data.media[data.event.mapMediaId].url.split("/media/")[1];
+    const file = data.media[data.event.heroMediaId].url.split("/media/")[1];
     const served = await fetch(`${api.base}/media/${file}`);
     expect(served.status).toBe(200);
     expect(served.headers.get("content-type")).toBe("image/webp");
+  });
+
+  it("leaves the dormant map out", async () => {
+    const data = await bundle();
+    expect(shared.MAP_RELEASED).toBe(false);
+    expect(data.event.enabledModules).not.toContain("map");
+    expect(data.event.mapMediaId).toBeNull();
+    // Locations stay: facilities and booth details use them.
+    expect(data.mapPoints.length).toBeGreaterThan(0);
   });
 
   it("answers 304 while nothing has changed", async () => {

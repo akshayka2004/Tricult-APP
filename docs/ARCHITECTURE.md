@@ -40,6 +40,24 @@ hidden items are removed. Dietary tags and allergens are withheld unless marked 
 Editing a published item changes it immediately, so it needs publishing permission. There is no
 separate draft copy of a live item; unpublish it to rework it.
 
+## Held back from this release: the venue map
+
+`MAP_RELEASED` in `packages/shared/src/release.ts` is `false`. The API drops the map module and
+map image, the app hides the map tab and every link to it, and the dashboard hides the map editor
+and position fields. Locations themselves stay, for facilities and booth numbers. The code is
+kept. To bring the map back:
+
+1. Set `MAP_RELEASED` to `true` there and in `apps/mobile/app.config.ts`.
+2. Remove the `expo-location` entry under `expo.autolinking.exclude` in
+   `apps/mobile/package.json` (a test checks that steps 1 and 2 agree).
+3. Restore the map wording in the privacy policy draft and store listing, and re-check them.
+
+## Self-contained test build
+
+With `EXPO_PUBLIC_DEMO_CONTENT=true` the app uses the content in `apps/mobile/demo`, which is
+generated from demonstration data by `scripts/make-demo-content.mjs`. It sends nothing, hides
+feedback and cannot be built for production. Ordinary builds leave those files out.
+
 ## Security
 
 - Every route needs a signed-in administrator unless marked public; a protected route without an

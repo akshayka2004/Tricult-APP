@@ -58,7 +58,7 @@ const cover: FieldDef = { name: "coverMediaId", label: "Cover image", type: "med
 const gallery: FieldDef = { name: "galleryMediaIds", label: "Gallery", type: "mediaList" };
 const mapPoint: FieldDef = {
   name: "mapPointId",
-  label: "Location on map",
+  label: "Location",
   type: "relation",
   relation: "map-points",
 };
@@ -162,7 +162,7 @@ export const RESOURCES: Record<ResourceKey, ResourceDef> = {
   },
   "map-points": {
     key: "map-points",
-    label: "Map locations",
+    label: "Facilities and locations",
     singular: "location",
     titleField: "name",
     searchFields: ["name", "description", "boothNumber"],

@@ -1,3 +1,4 @@
+import { MAP_RELEASED } from "@tricult/shared";
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/ui";
@@ -18,7 +19,7 @@ export const unstable_settings = { anchor: "(home)" };
 export default function TabsLayout() {
   const { bundle } = useContent();
   const insets = useSafeAreaInsets();
-  const mapOff = bundle ? !bundle.event.enabledModules.includes("map") : false;
+  const mapOff = !MAP_RELEASED || (bundle ? !bundle.event.enabledModules.includes("map") : false);
   return (
     <Tabs
       // Android back from another tab returns to Home before leaving the app.

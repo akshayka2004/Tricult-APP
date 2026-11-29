@@ -2,6 +2,7 @@
 import type { AnalyticsBatch, AnalyticsType } from "@tricult/shared";
 import { useSettings } from "@/stores/settings";
 import { post } from "./api";
+import { DEMO } from "./demo";
 
 const MAX_QUEUE = 50;
 const DELAY_MS = 10_000;
@@ -10,7 +11,7 @@ let queue: AnalyticsBatch["events"] = [];
 let timer: ReturnType<typeof setTimeout> | null = null;
 
 export function track(type: AnalyticsType, targetId?: string, query?: string) {
-  if (!useSettings.getState().shareUsage) return;
+  if (DEMO || !useSettings.getState().shareUsage) return;
   queue.push({ type, targetId, query: query?.slice(0, 60) });
   if (queue.length > MAX_QUEUE) queue = queue.slice(-MAX_QUEUE);
   timer ??= setTimeout(flushAnalytics, DELAY_MS);

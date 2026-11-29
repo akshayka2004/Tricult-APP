@@ -1,6 +1,6 @@
 "use client";
 
-import { type AdminRecord, isResourceKey, RESOURCES } from "@tricult/shared";
+import { type AdminRecord, isResourceKey, MAP_RELEASED, RESOURCES } from "@tricult/shared";
 import Link from "next/link";
 import { notFound, useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -20,9 +20,11 @@ function Edit() {
   if (!isResourceKey(resource)) notFound();
   if (!event) return <Notice tone="warning">Create an event first.</Notice>;
   const def = RESOURCES[resource];
-  const initial = Object.fromEntries(
-    PREFILL.flatMap((k) => (params.get(k) ? [[k, params.get(k)!]] : [])),
-  );
+  const initial = {
+    // With the map off these fields are hidden, so a new location gets a neutral position.
+    ...(!MAP_RELEASED && resource === "map-points" ? { positionX: 50, positionY: 50 } : {}),
+    ...Object.fromEntries(PREFILL.flatMap((k) => (params.get(k) ? [[k, params.get(k)!]] : []))),
+  };
   const type = params.get("type");
   const back = `/content/${resource}${query({ type })}`;
 

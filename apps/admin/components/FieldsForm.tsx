@@ -3,6 +3,8 @@
 import {
   EVENT_MODULES,
   type FieldDef,
+  isFieldReleased,
+  isModuleReleased,
   labelFor,
   type ResourceKey,
   RESOURCES,
@@ -62,7 +64,7 @@ function Control({
     const on = new Set(text.split("\n").filter(Boolean));
     return (
       <div className="flex flex-wrap gap-4" id={id}>
-        {EVENT_MODULES.map((m) => (
+        {EVENT_MODULES.filter(isModuleReleased).map((m) => (
           <label key={m} className="flex min-h-10 items-center gap-2">
             <input
               type="checkbox"
@@ -194,41 +196,43 @@ export function FieldsForm({
   const wide = new Set(["textarea", "list", "media", "mediaList"]);
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {fields.map((field) => {
-        const id = `${prefix}-${field.name}`;
-        const error = errors[field.name];
-        const grouped = wide.has(field.type) || field.name === "enabledModules";
-        const help =
-          field.name === "enabledModules"
-            ? "Untick a module to hide it in the app."
-            : (field.help ??
-              (field.type === "datetime"
-                ? `Event time (${timeZone}).`
-                : field.type === "list"
-                  ? "One per line."
-                  : undefined));
-        return (
-          <div key={field.name} className={grouped ? "md:col-span-2" : undefined}>
-            <label htmlFor={id} className="mb-1 block text-sm font-bold">
-              {field.label}
-              {field.required && <span className="text-danger"> *</span>}
-            </label>
-            <Control
-              field={field}
-              id={id}
-              invalid={!!error}
-              value={state[field.name]!}
-              onChange={(v) => onChange(field.name, v)}
-            />
-            <p
-              id={`${id}-help`}
-              className={`mt-1 text-sm ${error ? "font-bold text-danger" : "text-muted"}`}
-            >
-              {error ?? help}
-            </p>
-          </div>
-        );
-      })}
+      {fields
+        .filter((f) => isFieldReleased(f.name))
+        .map((field) => {
+          const id = `${prefix}-${field.name}`;
+          const error = errors[field.name];
+          const grouped = wide.has(field.type) || field.name === "enabledModules";
+          const help =
+            field.name === "enabledModules"
+              ? "Untick a module to hide it in the app."
+              : (field.help ??
+                (field.type === "datetime"
+                  ? `Event time (${timeZone}).`
+                  : field.type === "list"
+                    ? "One per line."
+                    : undefined));
+          return (
+            <div key={field.name} className={grouped ? "md:col-span-2" : undefined}>
+              <label htmlFor={id} className="mb-1 block text-sm font-bold">
+                {field.label}
+                {field.required && <span className="text-danger"> *</span>}
+              </label>
+              <Control
+                field={field}
+                id={id}
+                invalid={!!error}
+                value={state[field.name]!}
+                onChange={(v) => onChange(field.name, v)}
+              />
+              <p
+                id={`${id}-help`}
+                className={`mt-1 text-sm ${error ? "font-bold text-danger" : "text-muted"}`}
+              >
+                {error ?? help}
+              </p>
+            </div>
+          );
+        })}
     </div>
   );
 }

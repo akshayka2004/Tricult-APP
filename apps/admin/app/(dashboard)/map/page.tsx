@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { type AdminRecord, labelFor } from "@tricult/shared";
+import { type AdminRecord, labelFor, MAP_RELEASED } from "@tricult/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
@@ -17,7 +17,12 @@ interface Spot {
 
 const clamp = (v: number) => Math.round(Math.min(100, Math.max(0, v)) * 10) / 10;
 
-export default function MapEditor() {
+export default function MapRoute() {
+  if (MAP_RELEASED) return <MapEditor />;
+  return <Notice tone="warning">The venue map is switched off in this release.</Notice>;
+}
+
+function MapEditor() {
   const { event } = useWorkspace();
   const can = useCan();
   const router = useRouter();

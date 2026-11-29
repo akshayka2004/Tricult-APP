@@ -15,7 +15,7 @@ import {
 } from "react-native";
 import { colors, fonts, MAX_WIDTH, radius, space, TOUCH } from "@/constants/theme";
 import { mediaFor, useContent } from "@/hooks/useContent";
-import { mediaUrl } from "@/services/config";
+import { imageSource } from "@/services/demo";
 import { useFavourites, type FavouriteKind, useIsSaved } from "@/stores/favourites";
 import { Txt } from "./Txt";
 
@@ -335,7 +335,7 @@ export function Photo({
   if (!media) return <View style={[{ backgroundColor: colour }, style as StyleProp<ViewStyle>]} />;
   return (
     <Image
-      source={mediaUrl(media.url)}
+      source={imageSource(media)}
       alt={decorative ? "" : media.altText}
       accessible={!decorative}
       accessibilityLabel={decorative ? undefined : media.altText}

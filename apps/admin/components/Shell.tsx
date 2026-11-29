@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { labelFor, type SessionUser, type Subject, can } from "@tricult/shared";
+import { can, labelFor, MAP_RELEASED, type SessionUser, type Subject } from "@tricult/shared";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
@@ -14,7 +14,7 @@ const NAV: Array<{ href: string; label: string; subject?: Subject }> = [
   { href: "/events", label: "Event", subject: "events" },
   { href: "/content/cultures", label: "Cultures", subject: "cultures" },
   { href: "/content/activities", label: "Programme", subject: "activities" },
-  { href: "/map", label: "Venue map", subject: "map-points" },
+  ...(MAP_RELEASED ? [{ href: "/map", label: "Venue map", subject: "map-points" as const }] : []),
   { href: "/content/businesses?type=VENDOR", label: "Vendors", subject: "businesses" },
   { href: "/content/businesses?type=EXHIBITOR", label: "Exhibitors", subject: "businesses" },
   { href: "/content/businesses?type=FOOD", label: "Food stalls", subject: "businesses" },

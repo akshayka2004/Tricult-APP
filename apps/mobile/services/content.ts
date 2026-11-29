@@ -7,6 +7,7 @@ import type { ContentBundle } from "@tricult/shared";
 import { Image } from "expo-image";
 import { fetchBundle, RequestError } from "./api";
 import { mediaUrl } from "./config";
+import { DEMO, demoBundle } from "./demo";
 import { storage } from "./storage";
 
 const CACHE_KEY = "tricult.content.v1";
@@ -27,6 +28,7 @@ export const queryClient = new QueryClient({
 
 /** Puts the saved copy in memory before the first screen draws. */
 export async function restoreContent() {
+  if (DEMO) return;
   try {
     const saved = await storage.getItem(CACHE_KEY);
     if (saved) {
@@ -53,6 +55,7 @@ function warmImages(bundle: ContentBundle) {
 }
 
 async function load(): Promise<Snapshot> {
+  if (DEMO) return { bundle: demoBundle, checkedAt: Date.now() };
   const previous = queryClient.getQueryData<Snapshot>(KEY);
   try {
     const fresh = await fetchBundle(previous?.bundle?.version);
@@ -75,7 +78,9 @@ export function useContentQuery() {
   return useQuery({
     queryKey: KEY,
     queryFn: load,
-    refetchInterval: REFRESH_MS,
+    refetchInterval: DEMO ? false : REFRESH_MS,
     staleTime: 10_000,
+    // Built-in content needs no network.
+    networkMode: DEMO ? "always" : "online",
   });
 }

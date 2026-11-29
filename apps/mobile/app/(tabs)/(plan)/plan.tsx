@@ -1,4 +1,4 @@
-import { formatDayKey } from "@tricult/shared";
+import { formatDayKey, MAP_RELEASED } from "@tricult/shared";
 import { router } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
@@ -25,8 +25,11 @@ export default function Plan() {
   const activities = bundle.activities.filter((a) => saved.has(a.id));
   const cultures = bundle.cultures.filter((c) => saved.has(c.id));
   const businesses = bundle.businesses.filter((b) => saved.has(b.id));
-  const points = bundle.mapPoints.filter((p) => saved.has(p.id));
-  const listed = new Set([...activities, ...cultures, ...businesses, ...points].map((x) => x.id));
+  const savedPoints = bundle.mapPoints.filter((p) => saved.has(p.id));
+  const points = MAP_RELEASED ? savedPoints : [];
+  const listed = new Set(
+    [...activities, ...cultures, ...businesses, ...savedPoints].map((x) => x.id),
+  );
   const missing = mine.filter((f) => !listed.has(f.id)).map((f) => f.id);
   const conflicts = planConflicts(activities);
   const places = cultures.length + businesses.length + points.length;
@@ -111,7 +114,7 @@ export default function Plan() {
         <Empty
           icon="bookmark-outline"
           title="No places saved"
-          message="Save culture zones, stalls, exhibitors and map locations to find them quickly."
+          message="Save culture zones, stalls and exhibitors to find them quickly."
           action="Discover"
           onAction={() => router.navigate("/(tabs)/(discover)/discover")}
         />

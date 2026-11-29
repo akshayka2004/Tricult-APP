@@ -7,6 +7,8 @@ import {
   type ContentBundle,
   EVENT_MODULES,
   type EventModule,
+  isModuleReleased,
+  MAP_RELEASED,
   sortAnnouncements,
 } from "@tricult/shared";
 import { createHash } from "node:crypto";
@@ -57,9 +59,10 @@ export class Bundles {
     const db = this.database.db;
     const now = new Date();
     const event = await db.event.findUniqueOrThrow({ where: { id: eventId } });
-    const modules = event.enabledModules.filter((m): m is EventModule =>
-      (EVENT_MODULES as readonly string[]).includes(m),
-    );
+    const modules = event.enabledModules
+      .filter((m): m is EventModule => (EVENT_MODULES as readonly string[]).includes(m))
+      .filter(isModuleReleased);
+    const mapMediaId = MAP_RELEASED ? event.mapMediaId : null;
     const on = (m: EventModule) => modules.includes(m);
     const visible = preview
       ? { status: { not: "ARCHIVED" as const } }
@@ -129,7 +132,7 @@ export class Bundles {
     const use = (...ids: Array<string | null | undefined>) => {
       for (const id of ids) if (id) mediaIds.add(id);
     };
-    use(event.logoMediaId, event.heroMediaId, event.mapMediaId);
+    use(event.logoMediaId, event.heroMediaId, mapMediaId);
     cultures.forEach((c) => use(c.coverMediaId, ...c.galleryMediaIds));
     activities.forEach((a) => use(a.coverMediaId));
     businesses.forEach((b) => use(b.logoMediaId, b.coverMediaId, ...b.galleryMediaIds));
@@ -145,6 +148,7 @@ export class Bundles {
         ...strip(event),
         isCurrent: undefined,
         enabledModules: modules,
+        mapMediaId,
       },
       cultures: cultures.map((c) => ({ ...strip(c), mapPointId: keep(c.mapPointId, pointIds) })),
       activities: activities.map((a) => ({

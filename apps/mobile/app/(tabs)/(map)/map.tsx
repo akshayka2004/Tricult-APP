@@ -1,12 +1,12 @@
 import {
   labelFor,
   MAP_CATEGORIES,
+  MAP_RELEASED,
   type MapCategory,
   type MapPoint,
   matchesQuery,
 } from "@tricult/shared";
-import * as Location from "expo-location";
-import { router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -24,7 +24,12 @@ import { track } from "@/services/analytics";
 type Mode = "map" | "list";
 type Position = { latitude: number; longitude: number };
 
-export default function MapScreen() {
+/** Links to the map go Home while the map is held back from the release. */
+export default function MapRoute() {
+  return MAP_RELEASED ? <MapScreen /> : <Redirect href="/" />;
+}
+
+function MapScreen() {
   const bundle = useBundle();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ point?: string }>();
@@ -81,6 +86,8 @@ export default function MapScreen() {
   const locate = async () => {
     setLocationNote(null);
     try {
+      // Loaded on demand: the native location module is left out while the map is off.
+      const Location: typeof import("expo-location") = require("expo-location");
       const permission = await Location.requestForegroundPermissionsAsync();
       if (!permission.granted) {
         setLocationNote("Location is off. The list and map work without it.");

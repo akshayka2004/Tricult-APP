@@ -1,3 +1,4 @@
+import { Redirect } from "expo-router";
 import { useMutation } from "@tanstack/react-query";
 import { feedbackSchema } from "@tricult/shared";
 import { useState } from "react";
@@ -7,8 +8,14 @@ import { Txt } from "@/components/Txt";
 import { Button, Chip, Empty } from "@/components/ui";
 import { colors, fonts, radius, space } from "@/constants/theme";
 import { post } from "@/services/api";
+import { DEMO } from "@/services/demo";
 
-export default function Feedback() {
+export default function FeedbackRoute() {
+  // The test build has nowhere to send feedback to.
+  return DEMO ? <Redirect href="/" /> : <Feedback />;
+}
+
+function Feedback() {
   const [message, setMessage] = useState("");
   const [rating, setRating] = useState<number | undefined>();
   const [problem, setProblem] = useState<string | null>(null);

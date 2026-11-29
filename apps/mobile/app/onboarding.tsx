@@ -1,3 +1,4 @@
+import { MAP_RELEASED } from "@tricult/shared";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Switch, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,6 +8,7 @@ import { Txt } from "@/components/Txt";
 import { Button, Column, Icon, type IconName } from "@/components/ui";
 import { colors, radius, space } from "@/constants/theme";
 import { useSettings } from "@/stores/settings";
+import { DEMO } from "@/services/demo";
 
 const STEPS: Array<{
   title: string;
@@ -19,7 +21,9 @@ const STEPS: Array<{
     points: [
       ["compass-outline", "Explore culture zones, performances and workshops."],
       ["storefront-outline", "Find stalls, food, exhibitors and offers."],
-      ["map-outline", "See where everything is on the venue map."],
+      MAP_RELEASED
+        ? ["map-outline", "See where everything is on the venue map."]
+        : ["location-outline", "Check booth numbers, facilities and event information."],
     ],
   },
   {
@@ -69,11 +73,11 @@ export default function Onboarding() {
                 <Txt style={{ flex: 1 }}>{text}</Txt>
               </View>
             ))}
-            {last && (
+            {last && !DEMO && (
               <View style={[styles.point, styles.consent]}>
                 <Txt variant="small" style={{ flex: 1 }}>
                   Share anonymous usage counts to help organisers and stalls. Nothing identifies
-                  you. You can change this in Settings.
+                  you. It is off unless you switch it on.
                 </Txt>
                 <Switch
                   value={share}
