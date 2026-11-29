@@ -11,7 +11,10 @@
 
 ### Known gaps
 
-- Run only on an Android emulator; never on a phone or iOS. See the [test report](TEST_REPORT.md).
+- Run only as a debug build on an Android emulator; never on a phone, as a release build or on
+  iOS. See the [test report](TEST_REPORT.md).
+- Reminder delivery not yet seen working.
+- No component or navigation tests for the app.
 - No lint step; typecheck, tests and formatting only.
 - Usage counts still queued are lost when the browser build is reloaded.
 - Supabase sign-in and storage are written but never run against a real project.

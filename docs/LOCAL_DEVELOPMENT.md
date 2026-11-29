@@ -19,27 +19,56 @@ service alone. Set `PG_BIN` if the programs are not on the path (found automatic
 3. `pnpm dev:mobile`, then open the QR code with a development build (or Expo Go for a quick
    look; reminders need a development build on Android).
 
-The app finds the API on the computer serving it. Set `EXPO_PUBLIC_API_URL` to override.
-Android emulator: the default `10.0.2.2:4000` works.
+The app finds the API on the computer serving it. Set `EXPO_PUBLIC_API_URL` to override. These
+phone steps have not been tried on a physical device yet.
 
-## Android build on this computer
+## Android emulator
 
-Needs the Android SDK and JDK 17 or 21 (Android Studio's bundled one works; newer JDKs are not
-supported by this build). Start an emulator, the API and `pnpm dev:mobile`, then from
-`apps/mobile`:
+Needs the Android SDK and a JDK that the build supports: it was built with JDK 21 (the one bundled
+with Android Studio); JDK 25 has not been tried.
+
+1. Start an emulator, the database, `pnpm dev:api` and `pnpm dev:mobile`.
+2. Forward the two ports to the emulator (`adb` is in the Android SDK's `platform-tools` folder;
+   add it to `PATH` or use the full path):
+
+```powershell
+adb reverse tcp:8081 tcp:8081
+adb reverse tcp:4000 tcp:4000
+```
+
+3. From `apps/mobile`, build and install:
 
 ```powershell
 $env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"; npx expo run:android --no-bundler
 ```
 
-If the emulator cannot reach the computer, run `adb reverse tcp:8081 tcp:8081` and
-`adb reverse tcp:4000 tcp:4000`.
+Notes:
 
-The first build downloads Gradle and takes 10 minutes or more; keep several gigabytes free on the
-system drive. On a slow connection raise `networkTimeout` in
-`android/gradle/wrapper/gradle-wrapper.properties`. Windows path-length errors are handled by
-`plugins/withShortNativePaths.js`. `expo run:android` rewrites the `android` and `ios` scripts in
-`package.json`; discard that change.
+- The first build downloads Gradle and native dependencies and takes well over ten minutes. It
+  left about 20 GB less free space on the system drive here (build and emulator together).
+- If the Gradle download times out, raise `networkTimeout` in
+  `android/gradle/wrapper/gradle-wrapper.properties`.
+- Windows path-length errors are handled by `plugins/withShortNativePaths.js`; native build files
+  go to `.local/cxx`.
+- `expo run:android` rewrites the `android` and `ios` scripts in `package.json`; discard that
+  change.
+- The generated `android/` folder is not committed.
+- The build checked here was `gradlew app:assembleDebug` in `android/` followed by
+  `adb install`; `expo run:android` wraps those steps but its first run stopped at the download
+  timeout.
+
+## Checking that changes reach the app
+
+With the API running, publish a test announcement, watch it appear in the app within half a minute,
+then archive it:
+
+```powershell
+node scripts/e2e-sync.mjs publish
+```
+
+```powershell
+node scripts/e2e-sync.mjs archive
+```
 
 ## Tests
 

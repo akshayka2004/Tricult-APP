@@ -2,6 +2,12 @@
 
 Nothing is deployed. Publishing anything needs the project owner's approval.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests: install, formatting,
+typecheck, tests against a temporary database, dashboard build and the app's web bundle. It does
+not build the Android or iOS apps and deploys nothing.
+
 ## API
 
 Any Node 22 host with HTTPS (for example a container service). Variables:

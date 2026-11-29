@@ -4,18 +4,25 @@ Last updated 2026-11-30. Machine: Windows 11, Node 22.16, PostgreSQL 17.
 
 ## Automated
 
-| Check                                                | Result    |
-| ---------------------------------------------------- | --------- |
-| Shared model unit tests                              | 12 passed |
-| API integration tests against a real database        | 27 passed |
-| App logic tests                                      | 8 passed  |
-| Dashboard form tests                                 | 4 passed  |
-| Typecheck, all four packages                         | Passed    |
-| Formatting                                           | Passed    |
-| Dashboard production build                           | Passed    |
-| App bundles for Android, iOS and web (`expo export`) | Passed    |
-| `expo-doctor`                                        | 20 of 20  |
-| CI on GitHub (first run, commit `d5128ad`)           | Passed    |
+Run in CI on every push to `main`; last passed on commit `90e6665`.
+
+| Check                                         | Result    |
+| --------------------------------------------- | --------- |
+| Shared model unit tests                       | 12 passed |
+| API integration tests against a real database | 27 passed |
+| App logic tests                               | 8 passed  |
+| Dashboard form tests                          | 4 passed  |
+| Typecheck, all four packages                  | Passed    |
+| Formatting                                    | Passed    |
+| Dashboard production build                    | Passed    |
+| App web bundle                                | Passed    |
+
+Run by hand on this computer at commit `d5128ad`, before the Android fixes, and not repeated:
+
+| Check                                              | Result   |
+| -------------------------------------------------- | -------- |
+| Android and iOS JavaScript bundles (`expo export`) | Passed   |
+| `expo-doctor`                                      | 20 of 20 |
 
 ## By hand, in a browser
 

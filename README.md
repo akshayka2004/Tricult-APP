@@ -43,9 +43,14 @@ Seed content is demonstration content and is labelled as such everywhere.
 ## Check
 
 ```
+pnpm format:check
 pnpm typecheck
 pnpm test
 ```
+
+To run the app on an Android emulator, see
+[Local development](docs/LOCAL_DEVELOPMENT.md#android-emulator). Current state and limits are in
+the [test report](docs/TEST_REPORT.md). Nothing is deployed or in a store yet.
 
 ## Documentation
 

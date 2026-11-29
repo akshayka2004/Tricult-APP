@@ -10,6 +10,7 @@ apps/
     services/        API, content cache, analytics, storage, notifications
     stores/          Zustand stores saved on the device
     constants/ utils/ hooks/ assets/
+    plugins/         Expo config plugins (Windows native build paths)
   admin/             Next.js dashboard
     app/             Pages, plus api/ routes that hold the session cookie and forward to the API
     components/ lib/
@@ -22,7 +23,8 @@ apps/
     test/            Integration tests against a real database
 packages/
   shared/            Data model: enums, field definitions, contracts, permissions, time, schedule
-scripts/             Local database, environment file, artwork generation
+scripts/             Local database, environment file, artwork generation, publish check
+.github/workflows/   Continuous integration
 docs/
 ```
 

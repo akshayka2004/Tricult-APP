@@ -1,9 +1,10 @@
 # TRICULT APP: working memory
 
 Things to remember across sessions. Read before working. Update when the user adds a rule, makes
-a decision, or the project state changes.
+a decision, or the project state changes. The repository is public: keep secrets and private
+details out of this file.
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 ## Standing rules from the user
 
@@ -55,36 +56,52 @@ Noted from the website before rule 1 was given:
 - pnpm workspace: `apps/api`, `apps/admin`, `apps/mobile`, `packages/shared`.
 - `packages/shared` is the single data model: zod contracts, resource field definitions, role
   permissions, time and schedule logic. API, dashboard and app all import it.
-- Versions: Expo SDK 58, React 19.3.0, NestJS 11, Prisma 7, Next 16, TypeScript 6, zod 4.
+- Versions: Expo SDK 58, React 19.3.0 (pinned for the whole workspace), NestJS 11, Prisma 7,
+  Next 16, TypeScript 6, zod 4.
 - Local database: project-owned Postgres 17 cluster in `.local/` on port 54329 (installed
   binaries; the machine's own Postgres service is not touched). Production: Supabase.
+- GitHub: https://github.com/akshayka2004/Tricult-APP, branch `main`. **Public** by the user's
+  decision (2026-11-30): never commit secrets, private contacts or unapproved client material.
+- Commit and push only when the user asks.
 
 ## Status (2026-11-30)
 
-- Shared model, API, database, dashboard and app built. 51 tests, typecheck, format, dashboard
-  build, app export (Android, iOS, web) and expo-doctor pass.
-- Verified in browser: publish in dashboard appears in open app; offline fallback; saves persist.
-- Android emulator (`trailmate_pixel`, API 35): debug build runs; core flows checked. Not
-  verified: physical phone, release build, iOS, Supabase. Details in `docs/TEST_REPORT.md`.
-- Initial commit `d5128ad` pushed to https://github.com/akshayka2004/Tricult-APP (`main`).
-- Repository is **public** by the user's decision (2026-11-30): never commit secrets, private
-  contacts or unapproved client material.
-- Dev servers: API 4000, dashboard 3000, app web 8081 (started as background tasks).
+- Shared model, API, database, dashboard and app built. Details and limits:
+  `docs/TEST_REPORT.md`.
+- 51 automated tests. CI passed on `90e6665` with no warnings.
+- Browser: dashboard publish appears in the open app; offline fallback; saves persist.
+- Android emulator (`trailmate_pixel`, API 35), debug build: core flows work. Fixed there:
+  Windows path length, wrong tab after onboarding, status bar icons.
+- Not verified: physical phone, release build, iOS, reminder delivery, Supabase.
+- Nothing deployed or submitted to a store. Not store-ready.
+
+## Next steps
+
+1. Physical Android phone; reminder delivery. (Ask before allowing the notification permission.)
+2. Release build through EAS (needs the owner's Expo account).
+3. Dashboard multi-factor enrolment screen; crash reporting; lint step.
+4. Click through the remaining dashboard forms; accessibility, performance and load passes.
+5. Owner inputs below, then store preparation.
+
+## Waiting on the owner
+
+- Supabase project; Expo, Apple Developer and Google Play accounts.
+- Publisher name, permanent app identifier (`in.tricult.app` is provisional), privacy policy and
+  support links.
+- Real event content and approved artwork.
 
 ## Working notes
 
 - The preview tool may still read `D:\Projects\tricult\.claude\launch.json`. Check the server
   name before using `preview_start`; on 2026-11-29 it started the website's dev server by
-  mistake (stopped at once, reported to the user). Otherwise run servers with background Bash.
+  mistake (stopped at once, reported to the user; that folder not inspected). Run servers with
+  background Bash instead.
 - Long Bash heredocs fail in this environment; write files with the Write tool.
 - Stop API and Expo servers before `pnpm install` (Windows file locks).
 - Start servers with `node <bin>` rather than `pnpm exec`, so stopping the task stops the server
   (a `pnpm exec` child survived and blocked installs).
 - Permission was denied for killing processes found by port; do not work around it.
-- Android build: use Android Studio's JDK 21 (system JDK 25 not used). C: drive was down to
-  about 7 GB free after the first build (Gradle cache).
-
-## Open questions
-
-- Copying assets or code from the website needs the user's permission first.
-- No Supabase project, store accounts, publisher identity or final event facts supplied yet.
+- Android build: Android Studio's JDK 21, not the system JDK 25. C: drive was down to about
+  7 GB free after the first build.
+- GitHub CLI is not installed. CI results can be read from the public GitHub API.
+- `scripts/e2e-sync.mjs publish|archive` publishes a test announcement; archive it afterwards.
