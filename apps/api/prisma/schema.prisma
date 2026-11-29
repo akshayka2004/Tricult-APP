@@ -1,0 +1,490 @@
+// Enum values mirror packages/shared/src/enums.ts. A test compares them.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContentStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MapCategory {
+  CULTURE_ZONE
+  VENDOR
+  EXHIBITOR
+  FOOD
+  GAMING
+  STAGE
+  ENTRY
+  RESTROOM
+  DRINKING_WATER
+  FIRST_AID
+  HELP_DESK
+  PARKING
+  LOST_AND_FOUND
+  ACCESSIBILITY
+  QUIET_SPACE
+  PRAYER_SPACE
+  OTHER
+}
+
+enum ActivityCategory {
+  PERFORMANCE
+  DEMONSTRATION
+  WORKSHOP
+  COMPETITION
+  GAMING
+  EXHIBITION
+  TALK
+  INTERACTIVE
+  OTHER
+}
+
+enum ActivityStatus {
+  SCHEDULED
+  DELAYED
+  CANCELLED
+  COMPLETED
+}
+
+enum RegistrationStatus {
+  NOT_REQUIRED
+  OPEN
+  CLOSED
+  FULL
+}
+
+enum BusinessType {
+  VENDOR
+  EXHIBITOR
+  FOOD
+}
+
+enum SponsorTier {
+  NONE
+  TITLE
+  GOLD
+  SILVER
+  PARTNER
+}
+
+enum Availability {
+  UNSPECIFIED
+  AVAILABLE
+  LIMITED
+  SOLD_OUT
+}
+
+enum AnnouncementCategory {
+  GENERAL
+  SCHEDULE
+  CANCELLATION
+  VENUE
+  TRANSPORT
+  SAFETY
+  PROMOTION
+}
+
+enum Priority {
+  NORMAL
+  IMPORTANT
+  URGENT
+}
+
+enum InfoPageKind {
+  ABOUT
+  VENUE
+  ENTRY
+  TRANSPORT
+  PARKING
+  ACCESSIBILITY
+  EMERGENCY
+  CONTACT
+}
+
+enum Role {
+  SUPER_ADMIN
+  OPERATIONS_ADMIN
+  CONTENT_MANAGER
+  CONTENT_MODERATOR
+}
+
+model Event {
+  id               String        @id @default(uuid()) @db.Uuid
+  name             String
+  edition          String
+  tagline          String?
+  description      String?
+  startAt          DateTime?     @db.Timestamptz(3)
+  endAt            DateTime?     @db.Timestamptz(3)
+  timezone         String
+  venueName        String?
+  venueAddress     String?
+  logoMediaId      String?       @db.Uuid
+  heroMediaId      String?       @db.Uuid
+  mapMediaId       String?       @db.Uuid
+  accentColor      String?
+  enabledModules   String[]
+  supportEmail     String?
+  privacyPolicyUrl String?
+  status           ContentStatus @default(DRAFT)
+  /// The edition the public app shows. At most one row, enforced by a partial index.
+  isCurrent        Boolean       @default(false)
+  isDemo           Boolean       @default(false)
+  createdAt        DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime      @updatedAt @db.Timestamptz(3)
+
+  logo          MediaAsset?      @relation("eventLogo", fields: [logoMediaId], references: [id], onDelete: Restrict)
+  hero          MediaAsset?      @relation("eventHero", fields: [heroMediaId], references: [id], onDelete: Restrict)
+  map           MediaAsset?      @relation("eventMap", fields: [mapMediaId], references: [id], onDelete: Restrict)
+  cultures      Culture[]
+  activities    Activity[]
+  mapPoints     MapPoint[]
+  businesses    Business[]
+  announcements Announcement[]
+  faqs          Faq[]
+  infoPages     InfoPage[]
+  analytics     AnalyticsEvent[]
+  feedback      Feedback[]
+
+  @@unique([name, edition])
+}
+
+model MapPoint {
+  id                 String        @id @default(uuid()) @db.Uuid
+  eventId            String        @db.Uuid
+  name               String
+  category           MapCategory
+  description        String?
+  positionX          Float
+  positionY          Float
+  boothNumber        String?
+  openingHours       String?
+  latitude           Float?
+  longitude          Float?
+  isStepFree         Boolean       @default(false)
+  accessibilityNotes String?
+  sortOrder          Int           @default(0)
+  status             ContentStatus @default(DRAFT)
+  isDemo             Boolean       @default(false)
+  createdAt          DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime      @updatedAt @db.Timestamptz(3)
+
+  event      Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  cultures   Culture[]
+  activities Activity[]
+  businesses Business[]
+
+  @@index([eventId, status])
+}
+
+model Culture {
+  id                String        @id @default(uuid()) @db.Uuid
+  eventId           String        @db.Uuid
+  name              String
+  shortDescription  String
+  background        String?
+  coverMediaId      String?       @db.Uuid
+  galleryMediaIds   String[]      @db.Uuid
+  highlights        String[]
+  foodNotes         String?
+  craftNotes        String?
+  tags              String[]
+  accentColor       String?
+  mapPointId        String?       @db.Uuid
+  operatingSchedule String?
+  featured          Boolean       @default(false)
+  sortOrder         Int           @default(0)
+  status            ContentStatus @default(DRAFT)
+  isDemo            Boolean       @default(false)
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+
+  event      Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  cover      MediaAsset? @relation("cultureCover", fields: [coverMediaId], references: [id], onDelete: Restrict)
+  mapPoint   MapPoint?   @relation(fields: [mapPointId], references: [id], onDelete: SetNull)
+  activities Activity[]
+
+  @@index([eventId, status])
+}
+
+model Activity {
+  id                 String             @id @default(uuid()) @db.Uuid
+  eventId            String             @db.Uuid
+  title              String
+  description        String?
+  category           ActivityCategory
+  customCategory     String?
+  cultureId          String?            @db.Uuid
+  mapPointId         String?            @db.Uuid
+  startAt            DateTime           @db.Timestamptz(3)
+  endAt              DateTime           @db.Timestamptz(3)
+  previousStartAt    DateTime?          @db.Timestamptz(3)
+  previousEndAt      DateTime?          @db.Timestamptz(3)
+  host               String?
+  coverMediaId       String?            @db.Uuid
+  registrationStatus RegistrationStatus @default(NOT_REQUIRED)
+  registrationUrl    String?
+  capacity           Int?
+  activityStatus     ActivityStatus     @default(SCHEDULED)
+  changeNote         String?
+  featured           Boolean            @default(false)
+  sortOrder          Int                @default(0)
+  status             ContentStatus      @default(DRAFT)
+  isDemo             Boolean            @default(false)
+  createdAt          DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @db.Timestamptz(3)
+
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  culture       Culture?       @relation(fields: [cultureId], references: [id], onDelete: SetNull)
+  mapPoint      MapPoint?      @relation(fields: [mapPointId], references: [id], onDelete: SetNull)
+  cover         MediaAsset?    @relation("activityCover", fields: [coverMediaId], references: [id], onDelete: Restrict)
+  announcements Announcement[]
+
+  @@index([eventId, status, startAt])
+}
+
+model Business {
+  id              String        @id @default(uuid()) @db.Uuid
+  eventId         String        @db.Uuid
+  type            BusinessType
+  name            String
+  category        String
+  cuisine         String?
+  description     String?
+  logoMediaId     String?       @db.Uuid
+  coverMediaId    String?       @db.Uuid
+  galleryMediaIds String[]      @db.Uuid
+  boothNumber     String?
+  mapPointId      String?       @db.Uuid
+  operatingHours  String?
+  phone           String?
+  email           String?
+  website         String?
+  instagramUrl    String?
+  facebookUrl     String?
+  youtubeUrl      String?
+  linkedinUrl     String?
+  sponsorTier     SponsorTier   @default(NONE)
+  featured        Boolean       @default(false)
+  sortOrder       Int           @default(0)
+  status          ContentStatus @default(DRAFT)
+  isDemo          Boolean       @default(false)
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime      @updatedAt @db.Timestamptz(3)
+
+  event    Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  logo     MediaAsset? @relation("businessLogo", fields: [logoMediaId], references: [id], onDelete: Restrict)
+  cover    MediaAsset? @relation("businessCover", fields: [coverMediaId], references: [id], onDelete: Restrict)
+  mapPoint MapPoint?   @relation(fields: [mapPointId], references: [id], onDelete: SetNull)
+  products Product[]
+  offers   Offer[]
+
+  @@index([eventId, status, type])
+}
+
+model Product {
+  id              String        @id @default(uuid()) @db.Uuid
+  businessId      String        @db.Uuid
+  name            String
+  description     String?
+  imageMediaId    String?       @db.Uuid
+  category        String?
+  priceText       String?
+  availability    Availability  @default(UNSPECIFIED)
+  dietaryTags     String[]
+  allergens       String[]
+  dietaryVerified Boolean       @default(false)
+  sortOrder       Int           @default(0)
+  status          ContentStatus @default(DRAFT)
+  isDemo          Boolean       @default(false)
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime      @updatedAt @db.Timestamptz(3)
+
+  business Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  image    MediaAsset? @relation("productImage", fields: [imageMediaId], references: [id], onDelete: Restrict)
+
+  @@index([businessId, status])
+}
+
+model Offer {
+  id           String        @id @default(uuid()) @db.Uuid
+  businessId   String        @db.Uuid
+  title        String
+  description  String?
+  imageMediaId String?       @db.Uuid
+  priceText    String?
+  validFrom    DateTime?     @db.Timestamptz(3)
+  validUntil   DateTime?     @db.Timestamptz(3)
+  sortOrder    Int           @default(0)
+  status       ContentStatus @default(DRAFT)
+  isDemo       Boolean       @default(false)
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(3)
+
+  business Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  image    MediaAsset? @relation("offerImage", fields: [imageMediaId], references: [id], onDelete: Restrict)
+
+  @@index([businessId, status])
+}
+
+model Announcement {
+  id           String               @id @default(uuid()) @db.Uuid
+  eventId      String               @db.Uuid
+  title        String
+  body         String
+  category     AnnouncementCategory @default(GENERAL)
+  priority     Priority             @default(NORMAL)
+  pinned       Boolean              @default(false)
+  imageMediaId String?              @db.Uuid
+  activityId   String?              @db.Uuid
+  publishAt    DateTime?            @db.Timestamptz(3)
+  expiresAt    DateTime?            @db.Timestamptz(3)
+  publishedAt  DateTime?            @db.Timestamptz(3)
+  sortOrder    Int                  @default(0)
+  status       ContentStatus        @default(DRAFT)
+  isDemo       Boolean              @default(false)
+  createdAt    DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime             @updatedAt @db.Timestamptz(3)
+
+  event    Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  image    MediaAsset? @relation("announcementImage", fields: [imageMediaId], references: [id], onDelete: Restrict)
+  activity Activity?   @relation(fields: [activityId], references: [id], onDelete: SetNull)
+
+  @@index([eventId, status, publishAt])
+}
+
+model Faq {
+  id        String        @id @default(uuid()) @db.Uuid
+  eventId   String        @db.Uuid
+  question  String
+  answer    String
+  category  String?
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(DRAFT)
+  isDemo    Boolean       @default(false)
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, status])
+}
+
+model InfoPage {
+  id        String        @id @default(uuid()) @db.Uuid
+  eventId   String        @db.Uuid
+  kind      InfoPageKind
+  title     String
+  body      String
+  phone     String?
+  email     String?
+  url       String?
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(DRAFT)
+  isDemo    Boolean       @default(false)
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, status])
+}
+
+model MediaAsset {
+  id          String   @id @default(uuid()) @db.Uuid
+  storagePath String   @unique
+  mimeType    String
+  sizeBytes   Int
+  width       Int?
+  height      Int?
+  altText     String
+  rightsOwner String
+  isDemo      Boolean  @default(false)
+  uploadedBy  String?  @db.Uuid
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  eventLogos     Event[]        @relation("eventLogo")
+  eventHeroes    Event[]        @relation("eventHero")
+  eventMaps      Event[]        @relation("eventMap")
+  cultureCovers  Culture[]      @relation("cultureCover")
+  activityCovers Activity[]     @relation("activityCover")
+  businessLogos  Business[]     @relation("businessLogo")
+  businessCovers Business[]     @relation("businessCover")
+  productImages  Product[]      @relation("productImage")
+  offerImages    Offer[]        @relation("offerImage")
+  announcements  Announcement[] @relation("announcementImage")
+}
+
+model AdminUser {
+  id             String    @id @default(uuid()) @db.Uuid
+  email          String    @unique
+  name           String
+  /// Subject id from the managed sign-in provider. Empty for local sign-in.
+  externalId     String?   @unique
+  /// Only used by local sign-in.
+  passwordHash   String?
+  roles          Role[]
+  active         Boolean   @default(true)
+  /// Raising this ends every existing session for the account.
+  sessionVersion Int       @default(0)
+  failedLogins   Int       @default(0)
+  lockedUntil    DateTime? @db.Timestamptz(3)
+  lastLoginAt    DateTime? @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
+
+  auditEntries AuditLog[]
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  actorEmail String
+  action     String
+  targetType String
+  targetId   String?
+  summary    String
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  actor AdminUser? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}
+
+/// Anonymous counts. No device, user or network identifiers are stored.
+model AnalyticsEvent {
+  id        BigInt   @id @default(autoincrement())
+  eventId   String   @db.Uuid
+  type      String
+  targetId  String?  @db.Uuid
+  query     String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, type, createdAt])
+  @@index([eventId, targetId])
+}
+
+model Feedback {
+  id        String   @id @default(uuid()) @db.Uuid
+  eventId   String   @db.Uuid
+  message   String
+  rating    Int?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, createdAt])
+}

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-orange: #ff5a14;
+  --color-purple: #5b1fbf;
+  --color-pink: #ff2e86;
+  --color-acid: #e6ff3a;
+  --color-cobalt: #1d43d8;
+  --color-ink: #140c18;
+  --color-cream: #f4ead6;
+  --color-lime: #86db2c;
+  --color-paper: #fffaef;
+  --color-muted: #5c5062;
+  --color-line: #e0d2b6;
+  --color-danger: #a3122e;
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+h1,
+h2 {
+  @apply font-display uppercase;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+/* In a layer so utility classes such as lg:hidden and w-auto can override them. */
+@layer components {
+  .input {
+    @apply min-h-11 w-full rounded-lg border border-ink/40 bg-white px-3 py-2 text-base;
+  }
+
+  .input[aria-invalid="true"] {
+    @apply border-2 border-danger;
+  }
+
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-ink bg-paper px-4 text-sm font-bold transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-orange;
+  }
+
+  .btn-dark {
+    @apply bg-ink text-white;
+  }
+
+  .btn-danger {
+    @apply border-danger text-danger;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-paper p-4;
+  }
+
+  .link {
+    @apply font-semibold text-purple underline underline-offset-2;
+  }
+}

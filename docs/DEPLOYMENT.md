@@ -1,0 +1,54 @@
+# Deployment
+
+Nothing is deployed. Publishing anything needs the project owner's approval.
+
+## API
+
+Any Node 22 host with HTTPS (for example a container service). Variables:
+[Environment](ENVIRONMENT_SETUP.md).
+
+```
+pnpm install --frozen-lockfile
+pnpm build:shared
+pnpm --filter @tricult/api build
+pnpm db:migrate
+pnpm --filter @tricult/api start
+```
+
+First administrator (once): set `ADMIN_EMAIL` and `ADMIN_NAME`, run
+`pnpm --filter @tricult/api admin:create`, then invite the same email in Supabase Auth.
+Do not run the demonstration seed in production (it refuses).
+
+Health check: `GET /health`. Logs are JSON in deployed environments. Run one instance, or add a
+shared rate-limit store first.
+
+## Dashboard
+
+Next.js on any Node host or Vercel, with `API_INTERNAL_URL`. Serve over HTTPS (cookies are
+marked secure).
+
+```
+pnpm build:shared
+pnpm --filter @tricult/admin build
+pnpm --filter @tricult/admin start
+```
+
+## App
+
+From `apps/mobile`, with an Expo account (`npx eas-cli login`, then `npx eas-cli init` once):
+
+| Goal                   | Command                                                            |
+| ---------------------- | ------------------------------------------------------------------ |
+| Development build      | `npx eas-cli build --profile development --platform android`       |
+| iOS simulator build    | `npx eas-cli build --profile development-simulator --platform ios` |
+| Test APK               | `npx eas-cli build --profile preview --platform android`           |
+| Play Store bundle      | `npx eas-cli build --profile production --platform android`        |
+| TestFlight / App Store | `npx eas-cli build --profile production --platform ios`            |
+
+EAS manages signing credentials; never put keys in the repository. Keep the same signing account
+for every future release.
+
+## Before the event
+
+Load test the bundle endpoint, set up crash reporting (not yet included; choose a provider),
+uptime alerts and database backups.

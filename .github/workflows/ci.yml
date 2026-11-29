@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: tricult
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: tricult_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tricult" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      # A throwaway database that exists only for this job.
+      DATABASE_URL: postgresql://tricult:ci-only-password@localhost:5432/tricult_test
+      TEST_DATABASE_URL: postgresql://tricult:ci-only-password@localhost:5432/tricult_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm build:shared
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @tricult/admin build
+      - run: pnpm --filter @tricult/mobile export:web
+        env:
+          EXPO_PUBLIC_API_URL: https://api.invalid

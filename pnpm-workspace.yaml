@@ -1,0 +1,21 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Expo and Metro resolve most reliably from a flat node_modules.
+nodeLinker: hoisted
+
+onlyBuiltDependencies:
+  - "@prisma/engines"
+  - "@prisma/client"
+  - prisma
+  - esbuild
+  - sharp
+  - "@swc/core"
+  - unrs-resolver
+
+# Metro and Next.js must see exactly one copy of React.
+overrides:
+  react: 19.3.0
+  react-dom: 19.3.0
+  "@types/react": ~19.3.0
