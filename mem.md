@@ -74,7 +74,7 @@ Noted from the website before rule 1 was given:
 ## Status (2026-11-30)
 
 - Map hidden, Privacy screen, privacy manifest, permission clean-up, release check script and
-  privacy policy draft added. 53 tests pass. **Not committed.**
+  privacy policy draft added. 53 tests pass. Committed and pushed as `f6d83af`; CI passed.
 - Test APK: `dist/TRICULT-test-1.0.0.apk` (not committed). Verified offline on the emulator.
   Debug-key signed: testing only.
 - Not store-ready: see `docs/STORE_SUBMISSION_CHECKLIST.md`.
@@ -84,8 +84,8 @@ Noted from the website before rule 1 was given:
 
 ## Next steps
 
-1. Commit and push when the user asks.
-2. Physical-phone feedback from friends; reminder delivery.
+1. Share the test APK; collect feedback.
+2. Check reminder delivery on a physical phone.
 3. Host API and database; EAS builds (owner accounts).
 4. Dashboard multi-factor enrolment; crash reporting; lint; accessibility and load passes.
 

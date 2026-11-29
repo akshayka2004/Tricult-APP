@@ -12,8 +12,8 @@ Last updated 2026-11-30. Machine: Windows 11, Node 22.16, PostgreSQL 17.
 | Dashboard form tests                          | 4 passed  |
 | Typecheck, formatting, dashboard build        | Passed    |
 
-Run on this computer on 2026-11-30 after the map was switched off. CI last passed on commit
-`ac3a7b9`, before these changes. `expo-doctor` and an iOS bundle export were last run at
+Run on this computer on 2026-11-30 after the map was switched off. CI passed on commit
+`f6d83af`, which contains these changes. `expo-doctor` and an iOS bundle export were last run at
 `d5128ad`.
 
 ## Release test APK, 2026-11-30
