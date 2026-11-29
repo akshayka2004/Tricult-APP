@@ -1,11 +1,12 @@
 /** Page frame: loading, offline and "nothing published" states in one place. */
 import { formatDateTime } from "@tricult/shared";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, space, TOUCH } from "@/constants/theme";
 import { useContent } from "@/hooks/useContent";
 import { API_URL } from "@/services/config";
+import { LightStatusBar } from "./LightStatusBar";
 import { Txt } from "./Txt";
 import { Column, Empty, Icon } from "./ui";
 
@@ -83,15 +84,22 @@ export function Screen({
   children,
   header,
   padded = true,
+  topColor,
 }: {
   children: ReactNode;
   /** Full-width block above the content, for example a coloured title band. */
   header?: ReactNode;
   padded?: boolean;
+  /** Dark colour of the title band; keeps it behind the status bar while scrolling. */
+  topColor?: string;
 }) {
   const { refresh, refreshing } = useContent();
-  return (
+  const insets = useSafeAreaInsets();
+  const [scrolled, setScrolled] = useState(false);
+  const scroll = (
     <ScrollView
+      onScroll={topColor ? (e) => setScrolled(e.nativeEvent.contentOffset.y > 4) : undefined}
+      scrollEventThrottle={32}
       style={styles.fill}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
@@ -104,6 +112,16 @@ export function Screen({
       <OfflineBanner />
       <Column style={padded ? styles.content : undefined}>{children}</Column>
     </ScrollView>
+  );
+  if (!topColor) return scroll;
+  return (
+    <View style={styles.fill}>
+      <LightStatusBar />
+      {scroll}
+      {scrolled && (
+        <View style={[styles.statusBar, { height: insets.top, backgroundColor: topColor }]} />
+      )}
+    </View>
   );
 }
 
@@ -137,6 +155,7 @@ export function TitleBand({
 
 const styles = StyleSheet.create({
   fill: { flex: 1, backgroundColor: colors.cream },
+  statusBar: { position: "absolute", top: 0, left: 0, right: 0 },
   content: { padding: space.lg, gap: space.lg },
   band: { paddingHorizontal: space.lg, paddingBottom: space.lg, gap: space.sm },
   banner: {

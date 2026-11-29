@@ -127,6 +127,7 @@ export default function Discover() {
 
   return (
     <Screen
+      topColor={colors.purple}
       header={
         <TitleBand title="Discover">
           <SearchField value={query} onChange={setQuery} placeholder="Search the whole event" />

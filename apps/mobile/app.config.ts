@@ -60,6 +60,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     web: { bundler: "metro", output: "single", favicon: "./assets/favicon.png" },
     plugins: [
+      "./plugins/withShortNativePaths",
       "expo-router",
       "expo-font",
       "expo-image",

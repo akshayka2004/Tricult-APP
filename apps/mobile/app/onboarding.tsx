@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, Switch, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { LightStatusBar } from "@/components/LightStatusBar";
 import { Stripes, Sunburst } from "@/components/Motif";
 import { Txt } from "@/components/Txt";
 import { Button, Column, Icon, type IconName } from "@/components/ui";
@@ -43,6 +44,7 @@ export default function Onboarding() {
 
   return (
     <View style={[styles.fill, { backgroundColor: page.background }]}>
+      <LightStatusBar />
       <Sunburst size={260} />
       <ScrollView
         contentContainerStyle={[

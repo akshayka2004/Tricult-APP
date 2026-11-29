@@ -126,7 +126,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={theme}>
-          <StatusBar style="auto" />
+          <StatusBar style="dark" />
           <ReminderSync />
           <Navigation />
         </ThemeProvider>

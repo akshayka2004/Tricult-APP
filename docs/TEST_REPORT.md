@@ -31,10 +31,28 @@ Last updated 2026-11-30. Machine: Windows 11, Node 22.16, PostgreSQL 17.
 | Dashboard at phone width                                          | No horizontal scroll on the editions page        |
 | App at tablet width                                               | Discover rendered correctly                      |
 
+## Android emulator
+
+Pixel profile, Android 15 (API 35), x86_64, debug build, 2026-11-30.
+
+| Check                                       | Result                                          |
+| ------------------------------------------- | ----------------------------------------------- |
+| Native debug build and install              | Passed after a Windows path-length fix          |
+| Onboarding, Home, venue map, marker details | Worked                                          |
+| Finishing onboarding                        | Opened Map instead of Home; fixed and rechecked |
+| Status bar over dark headers                | Icons unreadable; fixed and rechecked           |
+| Programme, saving sessions, overlap warning | Worked                                          |
+| Saved plan after force stop                 | Kept                                            |
+| Reminder with notifications declined        | Explanation and settings button shown           |
+| Android back button from another tab        | Returned to Home                                |
+| Announcement published while app open       | Appeared without restart                        |
+| API stopped, app restarted                  | Saved content and map shown with offline notice |
+
 ## Not run
 
 - Native builds in CI (the workflow checks code, tests and web bundles only)
-- Android or iOS device, emulator or native build; reminders; location permission
+- Physical Android phone, release build, any iOS device or build
+- Reminder delivery with notifications allowed; location permission; pinch zoom
 - Dragging map markers with a pointer; image upload through the dashboard (covered by API tests)
 - Most dashboard forms and the users screen in a browser
 - Screen reader and large-text pass, performance on a mid-range phone, load test, security review

@@ -149,7 +149,7 @@ export default function Home() {
   const hasFacilities = bundle.mapPoints.some((p) => FACILITY_CATEGORIES.includes(p.category));
 
   return (
-    <Screen header={<Header />}>
+    <Screen header={<Header />} topColor={colors.purple}>
       {important.map((a) => (
         <AnnouncementCard key={a.id} announcement={a} compact />
       ))}

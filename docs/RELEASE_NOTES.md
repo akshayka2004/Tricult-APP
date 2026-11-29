@@ -11,7 +11,7 @@
 
 ### Known gaps
 
-- Never run on an Android or iOS device; see the [test report](TEST_REPORT.md).
+- Run only on an Android emulator; never on a phone or iOS. See the [test report](TEST_REPORT.md).
 - No lint step; typecheck, tests and formatting only.
 - Usage counts still queued are lost when the browser build is reloaded.
 - Supabase sign-in and storage are written but never run against a real project.

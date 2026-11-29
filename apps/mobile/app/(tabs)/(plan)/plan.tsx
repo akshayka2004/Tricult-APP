@@ -33,6 +33,7 @@ export default function Plan() {
 
   return (
     <Screen
+      topColor={colors.cobalt}
       header={
         <TitleBand
           title="My Plan"

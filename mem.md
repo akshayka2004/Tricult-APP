@@ -64,7 +64,8 @@ Noted from the website before rule 1 was given:
 - Shared model, API, database, dashboard and app built. 51 tests, typecheck, format, dashboard
   build, app export (Android, iOS, web) and expo-doctor pass.
 - Verified in browser: publish in dashboard appears in open app; offline fallback; saves persist.
-- Not verified: native devices or builds, Supabase. First CI run passed. Details in `docs/TEST_REPORT.md`.
+- Android emulator (`trailmate_pixel`, API 35): debug build runs; core flows checked. Not
+  verified: physical phone, release build, iOS, Supabase. Details in `docs/TEST_REPORT.md`.
 - Initial commit `d5128ad` pushed to https://github.com/akshayka2004/Tricult-APP (`main`).
 - Repository is **public** by the user's decision (2026-11-30): never commit secrets, private
   contacts or unapproved client material.
@@ -80,6 +81,8 @@ Noted from the website before rule 1 was given:
 - Start servers with `node <bin>` rather than `pnpm exec`, so stopping the task stops the server
   (a `pnpm exec` child survived and blocked installs).
 - Permission was denied for killing processes found by port; do not work around it.
+- Android build: use Android Studio's JDK 21 (system JDK 25 not used). C: drive was down to
+  about 7 GB free after the first build (Gradle cache).
 
 ## Open questions
 

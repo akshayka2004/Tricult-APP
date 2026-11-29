@@ -26,6 +26,7 @@ export default function More() {
 
   return (
     <Screen
+      topColor={colors.ink}
       header={
         <TitleBand
           title="More"
