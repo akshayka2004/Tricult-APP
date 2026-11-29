@@ -64,8 +64,10 @@ Noted from the website before rule 1 was given:
 - Shared model, API, database, dashboard and app built. 51 tests, typecheck, format, dashboard
   build, app export (Android, iOS, web) and expo-doctor pass.
 - Verified in browser: publish in dashboard appears in open app; offline fallback; saves persist.
-- Not verified: native devices or builds, CI, Supabase. Details in `docs/TEST_REPORT.md`.
-- Initial commit made on `main` (2026-11-30). No remote repository.
+- Not verified: native devices or builds, Supabase. First CI run passed. Details in `docs/TEST_REPORT.md`.
+- Initial commit `d5128ad` pushed to https://github.com/akshayka2004/Tricult-APP (`main`).
+- Repository is **public** by the user's decision (2026-11-30): never commit secrets, private
+  contacts or unapproved client material.
 - Dev servers: API 4000, dashboard 3000, app web 8081 (started as background tasks).
 
 ## Working notes

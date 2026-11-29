@@ -15,6 +15,7 @@ Last updated 2026-11-30. Machine: Windows 11, Node 22.16, PostgreSQL 17.
 | Dashboard production build                           | Passed    |
 | App bundles for Android, iOS and web (`expo export`) | Passed    |
 | `expo-doctor`                                        | 20 of 20  |
+| CI on GitHub (first run, commit `d5128ad`)           | Passed    |
 
 ## By hand, in a browser
 
@@ -32,7 +33,7 @@ Last updated 2026-11-30. Machine: Windows 11, Node 22.16, PostgreSQL 17.
 
 ## Not run
 
-- CI workflow (no remote repository yet)
+- Native builds in CI (the workflow checks code, tests and web bundles only)
 - Android or iOS device, emulator or native build; reminders; location permission
 - Dragging map markers with a pointer; image upload through the dashboard (covered by API tests)
 - Most dashboard forms and the users screen in a browser
